@@ -112,24 +112,8 @@ data_example = parse_input_lines(example2)
 
 # %% --------------------------------------------------
 def part2(data):
-    total_len = 0
-    bcode = "".join(data)
-    bL = len(bcode)
-    for L in range(1, bL+1):
-        pr = "?" * L
-        fits = True
-        for i in range(bL):
-            if bcode[i] == '?':
-                continue
-            idx = i % L
-            if pr[idx] == bcode[i] or pr[idx] == '?':
-                pr = pr[:idx] + bcode[i] + pr[idx + 1:]
-            else:
-                fits = False
-                break
-        if fits:
-            total_len += L
-            break
+    data = ["".join(data)]
+    total_len = part1(data)
         
     return total_len
 
